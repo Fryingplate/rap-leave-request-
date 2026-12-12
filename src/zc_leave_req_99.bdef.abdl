@@ -1,0 +1,18 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZC_LEAVE_REQ_99 alias LeaveRequest
+{
+  use create;
+  use update;
+  use delete;
+
+  use action approveLeave;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+}

@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Defination for leave requests'
+define service Zui_leave_req_99
+{
+	expose ZC_LEAVE_REQ_99 as LeaveRequest;
+
+}

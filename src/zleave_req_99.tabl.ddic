@@ -1,0 +1,21 @@
+@EndUserText.label : 'Employee Leave Requests'
+@AbapCatalog.enhancement.category : #NOT_EXTENSIBLE
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zleave_req_99 {
+
+  key client         : abap.clnt not null;
+  key leave_uuid     : sysuuid_x16 not null;
+  emp_id             : abap.char(10);
+  start_date         : abap.dats;
+  end_date           : abap.dats;
+  status             : abap.char(1);
+  reason             : abap.char(100);
+  created_by         : abp_creation_user;
+  created_at         : abp_creation_tstmpl;
+  last_changed_by    : abp_locinst_lastchange_user;
+  last_changed_at    : abp_locinst_lastchange_tstmpl;
+  local_last_changed : abp_lastchange_tstmpl;
+
+}
