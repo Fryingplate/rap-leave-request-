@@ -1,37 +1,17 @@
 # SAP ABAP RAP: Employee Leave Request Application (Managed + Draft)
 
-          +---------------------------------------------------+
+```mermaid
+flowchart BT
+    L1["<b>LAYER 1: PERSISTENCE (SAP HANA DATABASE)</b><br/>• Active Table: ZLEAVE_REQ_99<br/>• Draft Table: ZLEAVE_REQ_99_D"]
+    L2["<b>LAYER 2: DATA MODELING & BEHAVIOR (THE CORE BO)</b><br/>• Projection Layer: ZC_LEAVE_REQ_99 (CDS + BDEF)<br/>• Interface Layer: ZI_LEAVE_REQ_99 (CDS + BDEF)<br/>• Behavior Pool: ZBP_I_LEAVE_REQ_99 (ABAP/EML)"]
+    L3["<b>LAYER 3: BUSINESS SERVICE PROVISIONING</b><br/>• Service Binding: ZUI_LEAVE_REQ_99_O4<br/>• Service Definition: ZUI_LEAVE_REQ_99"]
+    UI["<b>SAP FIORI ELEMENTS UI</b><br/>(List Report & Object Page)"]
 
-          |              SAP FIORI ELEMENTS UI                |
-          |            (List Report & Object Page)            |
-          +-------------------------+-------------------------+
-                                    ▲
-                                    │  OData V4 Protocol
-                                    │
-+-----------------------------------+-----------------------------------+
+    L1 -->|"Managed Runtime (Auto SQL & Locking)"| L2
+    L2 --> L3
+    L3 -->|"OData V4 Protocol"| UI
+```
 
-| LAYER 3: BUSINESS SERVICE PROVISIONING                                |
-|   • Service Binding:     ZUI_LEAVE_REQ_99_O4                          |
-|   • Service Definition:  ZUI_LEAVE_REQ_99                             |
-+-----------------------------------+-----------------------------------+
-                                    ▲
-                                    │
-+-----------------------------------+-----------------------------------+
-
-| LAYER 2: DATA MODELING & BEHAVIOR (THE CORE BO)                       |
-|   • Projection Layer:    ZC_LEAVE_REQ_99  (CDS + BDEF)                |
-|   • Interface Layer:     ZI_LEAVE_REQ_99  (CDS + BDEF)                |
-|   • Behavior Pool:       ZBP_I_LEAVE_REQ_99 (ABAP/EML)                |
-+-----------------------------------+-----------------------------------+
-                                    ▲
-                                    │  Managed Runtime (Auto SQL & Locking)
-                                    │
-+-----------------------------------+-----------------------------------+
-
-| LAYER 1: PERSISTENCE (SAP HANA DATABASE)                              |
-|   • Active Table:        ZLEAVE_REQ_99                                |
-|   • Draft Table:         ZLEAVE_REQ_99_D                              |
-+-----------------------------------------------------------------------+
 
 *HOW TO USE IT*
 You will be needing a practice system or sandbox of abap cloud
